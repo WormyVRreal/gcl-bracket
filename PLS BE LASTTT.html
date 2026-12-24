@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gilla Competitive League</title>
+<meta name="claude:search" content="A Christmas-themed page for the Gilla Competitive League with a 12-team tournament bracket and a Discord tab. It has falling snow, flickering lights and Santa’s sleigh crossing the screen.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{min-height:100vh;background:radial-gradient(ellipse 900px 460px at 50% 0,#1f6b4a,transparent),#0f3327;color:#fff;font-family:'Patrick Hand',cursive;text-align:center;overflow-x:hidden;padding:44px 12px 60px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.lights{position:fixed;left:0;right:0;height:26px;display:flex;overflow:hidden;z-index:6;pointer-events:none}
+.top{top:env(safe-area-inset-top,0px)}.bot{bottom:env(safe-area-inset-bottom,0px)}
+.lights i{flex:0 0 12px;height:18px;margin:4px 14px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:flick 1.4s ease-in-out infinite}
+@keyframes flick{50%{opacity:.4;box-shadow:none}}
+h1,h2,button,.join{font-family:'Lilita One',sans-serif;font-weight:400}
+h1{font-size:clamp(34px,5vw,72px);line-height:1.1;text-shadow:0 5px 0 #a91f2c,0 10px 18px #0008;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+nav{display:flex;gap:12px;justify-content:center;margin-top:10px}
+button,.join{border:0;color:#fff;cursor:pointer;border-radius:12px;background:#15432f;font-size:16px;height:45px;min-width:105px;transition:transform .2s,background .2s,box-shadow .2s}
+button:hover,.join:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 8px 16px #0007}
+button:active,.join:active{transform:scale(.93)}
+button[aria-selected=true]{background:#c62a36;outline:1px solid #fff;border:2px solid #222}
+section{animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+[hidden]{display:none!important}
+#wrap{margin-top:105px;height:290px}
+#stage{position:relative;width:1047px;height:286px;left:50%;margin-left:-523px;transform-origin:top center}
+svg.lines{position:absolute;inset:0;fill:none;stroke-width:1}
+.m{position:absolute;width:122px;height:71px;background:#8f1d28;border-top:5px solid #fff;border-radius:10px;box-shadow:0 6px 12px #0006;text-align:left;font-size:15px;transition:transform .2s,box-shadow .2s;animation:pop .5s backwards}
+.m p{height:33px;line-height:32px;padding-left:10px}
+.m p+p{border-top:1px solid #0004}
+.m:hover{transform:scale(1.08);box-shadow:0 0 16px #f4c542;z-index:2}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.final{width:161px;height:75px;background:#15432f;border:2px solid #f4c542;border-top:6px solid #fff;border-radius:14px;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 14px #f4c54266}50%{box-shadow:0 0 34px #f4c542}}
+#sleigh{display:block;width:610px;max-width:80vw;margin-top:30px;animation:fly 14s linear infinite}
+@keyframes fly{from{transform:translateX(-110%)}to{transform:translateX(100vw)}}
+.bounce{animation:hop .6s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-7px)}}
+h2{font-size:22px;margin-top:37px}
+#discord p{font-size:17px;margin-top:20px;overflow-wrap:anywhere}
+.join{display:inline-flex;align-items:center;justify-content:center;width:180px;height:60px;margin-top:16px;background:#c62a36;text-decoration:none;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 22px #ff5560}}
+#tree{display:block;width:180px;margin:28px auto 0;transform-origin:bottom;animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.orn circle{animation:flick 1.2s infinite}.orn circle:nth-child(even){animation-delay:.6s}
+html{filter:saturate(1.12) contrast(1.04)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 30%,#ffd98a14,transparent 55%,#00100a80)}
+h1{text-shadow:0 5px 0 #a91f2c,0 10px 18px #0008,0 0 14px #ffd34d55}
+nav{align-items:center}
+nav::before,nav::after{content:'';width:44px;height:32px;background:radial-gradient(circle at 50% 62%,#e0303d 6px,transparent 7px),radial-gradient(ellipse at 25% 40%,#3cae66 13px,transparent 14px),radial-gradient(ellipse at 75% 40%,#3cae66 13px,transparent 14px)}
+.deco{position:fixed;z-index:-1;pointer-events:none}
+.hang{top:0;width:150px;transform-origin:top;animation:sway 4s ease-in-out infinite;}
+.ground{left:0;bottom:0;width:100%;height:120px;}
+.corner{bottom:45px;width:150px;filter:drop-shadow(0 6px 6px #0006)}
+@media(max-width:900px){.hang{display:none}.corner{width:80px}}
+nav{flex-wrap:wrap}
+#owner input{display:block;margin:14px auto 0;width:260px;max-width:100%;height:44px;padding:0 12px;border-radius:10px;border:2px solid #f4c542;background:#fff;color:#111;font:18px 'Patrick Hand',cursive}
+#owner button{margin-top:14px;padding:0 20px;background:#c62a36}
+.m p{display:flex;justify-content:space-between;gap:4px;white-space:nowrap;padding-right:8px}
+.m p span:first-child{overflow:hidden;text-overflow:ellipsis}
+.m p.win{background:#f4c542;color:#222}
+.final p{height:32px;line-height:31px}
+#editor h2{margin:22px 0 4px}
+#owner .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:10px}
+#owner .row input{margin:0;width:70px}
+#owner select{height:44px;max-width:220px;border-radius:10px;font:17px 'Patrick Hand',cursive}
+</style></head><body>
+<canvas id="snow"></canvas>
+<svg class="deco hang" style="left:40px" viewBox="0 0 150 230"><path stroke="#f4c542" stroke-width="2" d="M30 0v120M75 0v180M120 0v80"/><circle cx="30" cy="138" r="19" fill="#e0303d"/><circle cx="75" cy="202" r="23" fill="#f4c542"/><circle cx="120" cy="97" r="17" fill="#3f9fe8"/></svg>
+<svg class="deco hang" style="right:40px;animation-delay:-2s" viewBox="0 0 150 230"><path stroke="#f4c542" stroke-width="2" d="M30 0v80M75 0v180M120 0v120"/><circle cx="30" cy="97" r="17" fill="#f4c542"/><circle cx="75" cy="202" r="23" fill="#e0303d"/><circle cx="120" cy="138" r="19" fill="#3f9fe8"/></svg>
+<svg class="deco ground" viewBox="0 0 1000 120" preserveAspectRatio="none"><path fill="#dff2ff" d="M0 60Q150 20 320 70T650 65T1000 45V120H0Z"/></svg>
+<svg class="deco corner" style="left:20px" viewBox="0 0 150 150"><circle cx="75" cy="75" r="50" fill="none" stroke="#2e8b50" stroke-width="30"/><circle cx="75" cy="75" r="50" fill="none" stroke="#3cae66" stroke-width="18" stroke-dasharray="14 10"/><g fill="#e0303d"><circle cx="40" cy="42" r="8"/><circle cx="115" cy="50" r="8"/><circle cx="28" cy="90" r="8"/><circle cx="122" cy="95" r="8"/><path d="M75 122L42 104v34zM75 122l33-18v34zM70 122l-14 28h14l8-28 8 28h14l-14-28z"/><circle cx="75" cy="122" r="10"/></g></svg>
+<svg class="deco corner" style="right:20px" viewBox="0 0 150 130"><path fill="#e0303d" d="M10 55h70v70H10z"/><path fill="#3f9fe8" d="M85 80h55v45H85z"/><path stroke="#f4c542" stroke-width="10" fill="none" d="M45 55v70M112 80v45M45 55Q10 25 45 40Q80 25 45 55"/><path d="M120 75V25q0-18-16-18T88 25" fill="none" stroke="#fff" stroke-width="10"/><path d="M120 75V25q0-18-16-18T88 25" fill="none" stroke="#e0303d" stroke-width="10" stroke-dasharray="9 9"/></svg>
+<div class="lights top"></div><div class="lights bot"></div>
+<h1>Gilla Competitive League</h1>
+<nav role="tablist"><button role="tab" aria-selected="true" data-t="bracket">Bracket</button><button role="tab" aria-selected="false" data-t="discord">Discord</button><button role="tab" aria-selected="false" data-t="owner" style="padding:0 14px">Sign in as owner</button></nav>
+
+<section id="bracket">
+<div id="wrap"><div id="stage">
+<svg class="lines" viewBox="0 0 1047 286">
+<g id="half"><path stroke="#f4c542" d="M122 36H134V142H122M134 89H148M270 89H282V170H296"/><path stroke="#bcd8cc" d="M122 250H280V170H296M418 170H443"/></g>
+<use href="#half" transform="matrix(-1 0 0 1 1047 0)"/>
+</svg>
+</div></div>
+<p id="bmsg" role="status" style="min-height:22px;font-size:17px"></p>
+<svg id="sleigh" viewBox="0 0 610 150" aria-label="Santa’s sleigh pulled by three reindeer">
+<g class="bounce">
+<path d="M195 72Q230 98 270 90T380 90T500 90" fill="none" stroke="#f4c542" stroke-width="3"/>
+<ellipse cx="38" cy="70" rx="30" ry="24" fill="#8a5a2b"/><path d="M22 47l26 3" stroke="#f4c542" stroke-width="5"/>
+<path d="M70 90Q70 45 105 45T135 90Z" fill="#d62f3a"/><path d="M125 65l18-18" stroke="#d62f3a" stroke-width="13"/><circle cx="145" cy="45" r="8" fill="#222"/>
+<circle cx="105" cy="34" r="19" fill="#f3c6a5"/><path d="M84 38Q85 75 105 75T126 38Q105 52 84 38" fill="#fff"/>
+<path d="M85 22Q90-4 118 4L138 26 122 22Z" fill="#d62f3a"/><rect x="83" y="18" width="43" height="10" rx="5" fill="#fff"/><circle cx="139" cy="27" r="7" fill="#fff"/>
+<circle cx="99" cy="33" r="3"/><circle cx="113" cy="33" r="3"/><circle cx="106" cy="40" r="4" fill="#e08074"/>
+<path d="M5 62Q15 82 45 82H160Q180 80 200 58Q200 120 140 120H60Q5 115 5 62Z" fill="#c62a36" stroke="#f4c542" stroke-width="4"/>
+<path d="M50 120v17M140 120v17M8 137H185Q215 137 207 102" fill="none" stroke="#f4c542" stroke-width="6" stroke-linecap="round"/>
+</g>
+<defs><g id="deer">
+<path d="M285 105L265 135M300 110L295 137M330 108L345 135M340 100L365 125" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="308" cy="92" rx="40" ry="22" fill="#a86f3a"/><path d="M332 85L350 50" stroke="#a86f3a" stroke-width="17"/><path d="M329 71l19 10" stroke="#c62a36" stroke-width="7"/>
+<path d="M345 40L332 3M340 25L320 14M350 38L366 4M357 22L344 10" fill="none" stroke="#e3c79b" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="353" cy="49" rx="20" ry="15" fill="#a86f3a"/><circle cx="350" cy="44" r="3"/><circle cx="371" cy="51" r="7" fill="#ff3b45"/>
+</g></defs>
+<g class="bounce" style="animation-delay:-.4s"><use href="#deer"/></g>
+<g class="bounce" style="animation-delay:-.2s"><use href="#deer" x="115"/></g>
+<g class="bounce"><use href="#deer" x="230"/></g>
+</svg>
+</section>
+
+<section id="discord" hidden>
+<h2>Join the league Discord</h2>
+<p>Head to the server for Gilla Competitive League.</p>
+<a class="join" href="https://discord.gg/CCZtJkzhCB" target="_blank" rel="noopener">Join the Discord</a>
+<p>Or copy the link: https://discord.gg/CCZtJkzhCB</p>
+<svg id="tree" viewBox="0 0 180 230" aria-label="Christmas tree">
+<path fill="#7a4a22" d="M76 200h28v27H76z"/>
+<path fill="#2e9e5b" d="M90 75L180 204H0ZM90 45L160 143H20ZM90 33L140 88H40Z"/>
+<path fill="none" stroke="#f4c542" stroke-width="4" d="M58 85Q90 101 122 83M42 139Q90 162 140 136M22 189Q90 216 160 186"/>
+<path fill="#ffd34d" d="M90 0l7 16 18 2-13 12 4 18-16-9-16 9 4-18-13-12 18-2Z"/>
+<g class="orn"><circle cx="80" cy="65" r="7" fill="#ff4d55"/><circle cx="63" cy="123" r="7" fill="#ffd34d"/><circle cx="106" cy="115" r="7" fill="#59b7ff"/><circle cx="56" cy="181" r="7" fill="#59b7ff"/><circle cx="93" cy="168" r="7" fill="#fff"/><circle cx="125" cy="173" r="7" fill="#ff4d55"/></g>
+</svg>
+</section>
+
+<section id="owner" hidden>
+<h2>Sign in as owner</h2>
+<div id="login">
+<input id="email" type="email" placeholder="Owner email" aria-label="Owner email">
+<button id="send">Send me a code</button>
+<input id="code" inputmode="numeric" maxlength="10" placeholder="Code from your email" aria-label="Code">
+<button id="verify">Sign in</button>
+</div>
+<div id="panel" hidden><p>You’re signed in as the owner.</p><div id="editor"></div><button id="save">Save for everyone</button> <button id="out">Sign out</button></div>
+<p id="msg" role="status" style="margin-top:14px"></p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Paste your Supabase Project URL and publishable (anon) key here. Never paste the secret key.
+const SUPABASE_URL='https://givwthvbxrmzwpzdzwbe.supabase.co';
+const SUPABASE_KEY='sb_publishable_G3LBzpCOqYd3s-PSdnlwIw_cpspReCY';
+const db=SUPABASE_URL&&SUPABASE_KEY&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;
+const show=on=>{$('login').hidden=on;$('panel').hidden=!on};
+async function run(job,ok){
+  if(!db){say('Sign-in isn’t set up yet.');return}
+  say('Working…');
+  try{const {error}=await job();say(error?error.message:ok)}catch(e){say('Couldn’t connect. Try again.')}
+}
+$('send').onclick=()=>run(async()=>{
+  if($('email').value.trim().toLowerCase()!=='tgrsavage5@gmail.com')return {error:{message:'Only the owner can get a code.'}};
+  const res=await db.auth.signInWithOtp({email:$('email').value.trim(),options:{shouldCreateUser:false}});
+  return res.error&&/signups not allowed/i.test(res.error.message)?{error:null}:res;
+},'If that’s the owner email, a code is on its way.');
+$('verify').onclick=()=>run(()=>db.auth.verifyOtp({email:$('email').value.trim(),token:$('code').value.trim(),type:'email'}),'');
+$('out').onclick=()=>run(()=>db.auth.signOut(),'Signed out.');
+if(db)db.auth.onAuthStateChange((e,session)=>show(!!session));
+</script>
+<script>
+const stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
+[[0,0,1,2],[0,108,3,4],[0,215,5,6],[148,54],[296,134],[443,132,'f'],[629,134],[777,54],[925,0,7,8],[925,108,9,10],[925,215,11,12]].forEach(([x,y,a,b],i)=>{
+  const d=document.createElement('div');
+  d.className='m'+(a==='f'?' final':'');
+  d.style.cssText=`left:${x}px;top:${y}px;animation-delay:${a==='f'?0:i*.07}s`;
+  d.innerHTML='<p><span></span><span></span></p><p><span></span><span></span></p>';
+  stage.append(d);
+});
+function fit(){const s=Math.min(1,(innerWidth-24)/1047);stage.style.transform=`scale(${s})`;wrap.style.height=290*s+'px';wrap.style.marginTop=105*s+'px'}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(o=>{o.setAttribute('aria-selected',o===b);document.getElementById(o.dataset.t).hidden=o!==b});
+});
+const colors=['#ff4d55','#ffd34d','#55e07a','#59b7ff'];
+const c=document.getElementById('snow'),g=c.getContext('2d');
+const flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2,v:.0006+Math.random()*.0012}));
+function size(){
+  c.width=innerWidth;c.height=innerHeight;fit();
+  document.querySelectorAll('.lights').forEach(l=>l.innerHTML=Array.from({length:Math.ceil(innerWidth/40)},(_,i)=>`<i style="--c:${colors[i%4]};animation-delay:${-(i%4)*.35}s"></i>`).join(''));
+}
+function snow(t){
+  g.clearRect(0,0,c.width,c.height);g.fillStyle='#fffc';
+  for(const f of flakes){f.y=(f.y+f.v)%1;g.beginPath();g.arc(f.x*c.width+Math.sin(t/900+f.r*9)*12,f.y*c.height,f.r,0,7);g.fill()}
+  requestAnimationFrame(snow);
+}
+addEventListener('resize',size);size();requestAnimationFrame(snow);
+
+const first={0:[0,1],1:[2,3],2:[4,5],8:[6,7],9:[8,9],10:[10,11]},feed={3:[0,1],4:[3,2],5:[4,6],6:[7,10],7:[8,9]};
+const order=[0,1,2,8,9,10,3,7,4,6,5];
+const titles=['Left match 1','Left match 2','Left match 3','Left round 2','Left semifinal','Final','Right semifinal','Right round 2','Right match 1','Right match 2','Right match 3'];
+let league={names:Array.from({length:12},(_,i)=>'Team '+(i+1)),results:{}};
+function team(i,s){
+  if(first[i])return league.names[first[i][s]];
+  const from=feed[i][s],r=league.results[from];
+  return r&&r.w!==''&&r.w!=null?team(from,+r.w):'';
+}
+function draw(){
+  stage.querySelectorAll('.m').forEach((box,i)=>{
+    const r=league.results[i]||{};
+    box.querySelectorAll('p').forEach((p,s)=>{
+      p.children[0].textContent=team(i,s);
+      p.children[1].textContent=(s?r.b:r.a)||'';
+      p.className=r.w!=null&&r.w!==''&&+r.w===s?'win':'';
+    });
+  });
+}
+function el(tag,props,parent){const e=Object.assign(document.createElement(tag),props);parent.append(e);return e}
+function refresh(){
+  draw();
+  $('editor').querySelectorAll('[data-m]').forEach(row=>{
+    const i=+row.dataset.m,r=league.results[i]||{},a=team(i,0),b=team(i,1);
+    const [sa,sb]=row.querySelectorAll('input'),win=row.querySelector('select');
+    row.querySelector('b').textContent=titles[i]+': '+(a||'TBD')+' vs '+(b||'TBD');
+    sa.value=r.a||'';sb.value=r.b||'';
+    win.options[1].textContent=(a||'TBD')+' won';win.options[2].textContent=(b||'TBD')+' won';
+    win.value=r.w??'';
+    sa.disabled=sb.disabled=win.disabled=!(a&&b);
+  });
+}
+function clearAfter(i){
+  for(const [next,from] of Object.entries(feed))if(from.includes(i)){delete league.results[next];clearAfter(+next)}
+}
+function build(){
+  const ed=$('editor');ed.textContent='';
+  el('h2',{textContent:'Team names'},ed);
+  league.names.forEach((n,i)=>{
+    const box=el('input',{value:n,maxLength:24},ed);box.setAttribute('aria-label','Team '+(i+1)+' name');
+    box.oninput=()=>{league.names[i]=box.value;refresh()};
+  });
+  el('h2',{textContent:'Results'},ed);
+  order.forEach(i=>{
+    const row=el('div',{className:'row'},ed);row.dataset.m=i;
+    el('b',{style:'width:100%;font-weight:400'},row);
+    const set=(k,v)=>{(league.results[i]??={})[k]=v};
+    ['a','b'].forEach((k,s)=>{const x=el('input',{maxLength:4,inputMode:'numeric',placeholder:'Score'},row);x.setAttribute('aria-label',titles[i]+' score '+(s+1));x.oninput=()=>{set(k,x.value);draw()}});
+    const win=el('select',{},row);['','0','1'].forEach(v=>el('option',{value:v,textContent:'No winner yet'},win));
+    win.onchange=()=>{set('w',win.value);clearAfter(i);refresh()};
+  });
+  refresh();
+}
+async function load(){
+  if(db){
+    try{const {data}=await db.from('league').select('data').eq('id',1).single();if(data&&data.data.names)league=data.data}catch(e){}
+  }
+  build();
+}
+$('save').onclick=()=>run(async()=>{
+  const {data,error}=await db.from('league').update({data:league}).eq('id',1).select();
+  return {error:error||(data.length?null:{message:'Not saved. Sign in with the owner email.'})};
+},'Saved. Everyone sees it when they reload.');
+load();
+stage.addEventListener('click',async e=>{
+  const p=e.target.closest('.m p');
+  if(!p||$('panel').hidden||!db)return;
+  const i=[...stage.querySelectorAll('.m')].indexOf(p.parentNode),s=[...p.parentNode.children].indexOf(p);
+  if(!team(i,0)||!team(i,1))return;
+  const r=league.results[i]??={};
+  r.w=String(r.w)===String(s)?'':String(s);
+  clearAfter(i);refresh();
+  $('bmsg').textContent='Saving…';
+  try{
+    const {data,error}=await db.from('league').update({data:league}).eq('id',1).select();
+    $('bmsg').textContent=error||!data.length?'Not saved. Sign in again and retry.':'Saved.';
+  }catch(x){$('bmsg').textContent='Not saved. Check your connection.'}
+});
+</script>
+</body></html>
